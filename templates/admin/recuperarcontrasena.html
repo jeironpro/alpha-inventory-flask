@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es-Do">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INICIO | RECUPERAR TU CONTRASEÑA</title>
+    <link rel="icon" href="{{ url_for('static', filename='icons/recuperar_contrasena.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recuperar_contrasena.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mensaje.css') }}">
+</head>
+<body>
+    <script>
+        function confirmacion() {
+            var conf =  confirm("¿Estás seguro de que quieres actualizar la contraseña?");
+
+            if(conf == true) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    </script>
+    <header>
+        <h1>Recuperar Tu Contraseña</h1>
+    </header>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for mensaje in messages %}
+                <div class="mensaje_inicio">{{ mensaje }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <main>
+        <div class="indicaciones_cta">
+            <p>-La contraseña debe contener 8 caracteres m&aacute;ximo.</p>
+            <p>-Debe incluir un signo especial y una letra may&uacute;scula.</p>
+            <p>-La contraseña no debe ser la misma que el usuario.</p>
+        </div>
+        <div class="contenedor_formulario">
+            <form action="/recuperarcontrasena/bd" method="post" enctype="multipart/form-data" class="formulario">
+                {% for contrasena in recuperar_contrasena %}
+                <input type="hidden" value="{{ contrasena[0] }}" name="id_registro" id="id_registro">
+                {% endfor %}
+                <div class="campo">
+                    <input type="password" name="password" id="password" class="input_password" minlength="8" autocomplete="off" required>
+                    <span class="icono_label" title="Contrasena"><i class="fa-solid fa-key"></i></span>
+                    <span class="moscontra"><i class="fa-regular fa-eye-slash mostrar"></i></span>
+                    <label for="password" class="password">Nueva Contraseña</label>
+                </div>
+                <div class="campo">
+                    <input type="password" name="password-" id="password-" class="input_password-" minlength="8" autocomplete="off" required>
+                    <span class="icono_label" title="Contrasena"><i class="fa-solid fa-key"></i></span>
+                    <span class="moscontra"><i class="fa-regular fa-eye-slash mostrar-"></i></span>
+                    <label for="password-" class="password-">Confirmar Contraseña</label>
+                </div>
+                <div class="botones">
+                    <a href="/" class="boton">Atr&aacute;s</a>
+                    <button type="submit" class="boton" onclick="return confirmacion()">Enviar</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    <script src="https://kit.fontawesome.com/25da21ab57.js" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='JS/mostrarContrasena.js') }}"></script>
+</body>
+</html>

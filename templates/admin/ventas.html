@@ -1,0 +1,498 @@
+<!DOCTYPE html> 
+<html lang="es-Do">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>PROCESOS | VENTAS</title>
+    <link rel="icon" href="{{ url_for('static', filename='icons/ventas.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/procesos.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/menu.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ventanamodal.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ventanamodalMostrar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mensaje.css') }}">
+</head>
+<body>
+    <script>
+        function confirmacion() {
+            var conf =  confirm("¿Estás seguro de que quieres realizar la compra?");
+
+            if(conf == true) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    </script>
+    <div class="menu-boton">
+        <i class="fas fa-bars"></i>
+    </div>
+    <div class="barra-lateral">
+        <header>
+            <div class="cerrar-boton">
+                <i class="fas fa-times"></i>
+            </div>
+            <a href="/inicio_inventario" class="inicio">
+                <img src="{{ url_for('static', filename='icons/logo.png') }}" class="logo" alt="Inicio">
+                <h1>Inventory</h1>
+            </a>
+            <div class="menu">
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="registros">
+                        <img class="icon" src="{{ url_for('static', filename='icons/registros.png') }}"
+                            alt="Registros"><span>REGISTROS</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/registrodearticulos" class="sub-elemento">ART&Iacute;CULOS</a>
+                        <a href="/registrodeclientes" class="sub-elemento">CLIENTES</a>
+                        <a href="/registrodesuplidores" class="sub-elemento">SUPLIDORES</a>
+                        <a href="#" class="sub-elemento" id="abrirENV">ENCARGADO DE VENTAS</a>
+                        <a href="#" class="sub-elemento" id="abrirENC">ENCARGADO DE COMPRAS</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="procesos">
+                        <img class="icon" src="{{ url_for('static', filename='icons/procesos.png') }}"
+                            alt="Procesos"><span>PROCESOS</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/compras" class="sub-elemento">COMPRAS</a>
+                        <a href="/ventas" class="sub-elemento">VENTAS</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="movimientos">
+                        <img class="icon" src="{{ url_for('static', filename='icons/movimientos.png') }}"
+                            alt="Movimientos"><span>MOVIMIENTOS</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/movimientosdiariocompras" class="sub-elemento">DIARIOS / COMPRAS</a>
+                        <a href="/movimientosdiarioventas" class="sub-elemento">DIARIOS / VENTAS</a>
+                        <a href="/movimientoporarticulocompras" class="sub-elemento">ART&Iacute;CULO / COMPRAS</a>
+                        <a href="/movimientoporarticuloventas" class="sub-elemento">ART&Iacute;CULO / VENTAS</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="listados">
+                        <img class="icon" src="{{ url_for('static', filename='icons/listados.png') }}"
+                            alt="Listados"><span>LISTADOS</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/listadodearticulos" class="sub-elemento">LISTADO DE ART&Iacute;CULOS</a>
+                        <a href="/listadodecompras" class="sub-elemento">LISTADO DE COMPRAS</a>
+                        <a href="/listadodeventas" class="sub-elemento">LISTADO DE VENTAS</a>
+                        <a href="/listadodeclientes" class="sub-elemento">LISTADO DE CLIENTES</a>
+                        <a href="/listadodesuplidores" class="sub-elemento">LISTADO DE SUPLIDORES</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="configuraciones">
+                        <img class="icon" src="{{ url_for('static', filename='icons/configuraciones.png') }}"
+                            alt="Configuraciones"><span>CONFIGURACIONES</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/perfil" class="sub-elemento">PERFIL</a>
+                        <a href="/cambiarcontrasena" class="sub-elemento">CAMBIAR CONTRASEÑA</a>
+                        <a href="#" class="sub-elemento" id="abrirEC">ELIMINAR CUENTA</a>
+                        <a href="/terminosycondiciones" class="sub-elemento">T&Eacute;RMINOS & CONDICIONES</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a href="/cerrar_sesion">
+                        <img class="icon" src="{{ url_for('static', filename='icons/cerrar-sesion.png') }}"
+                        alt="Cerrar-sesion"><span>CERRAR SESI&Oacute;N</span>
+                    </a>
+                </div>
+                <div class="elemento">
+                    <a href="/manualdeuso">
+                        <img class="icon" src="{{ url_for('static', filename='icons/ayuda.png') }}"
+                            alt="Cerrar-sesion"><span>AYUDA</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+    </div>
+    <main>
+        <aside>
+            <h2>Ventas</h2>
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for mensaje in messages %}
+                        <div class="mensajep">{{ mensaje }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            <form class="formulario" action="/ventas/bd" method="post" enctype="multipart/form-data">
+                <div class="contenedor_formulario">
+                    <h3>INFORMACI&Oacute;N DEL ART&Iacute;CULO</h3>
+                </div>
+                <div class="contenedor_formulario">
+                    <label for="date">Fecha:</label>
+                    <input type="date" id="date" name="date" class="up" autocomplete="off" required>
+                </div>
+                <div class="contenedor_formulario">
+                    <label for="cliente">Cliente:</label>
+                    <input type="text" id="cliente" name="cliente" autocomplete="off" required>
+                    <a href="#" id="abrirC"><img src="{{ url_for('static', filename='icons/magnifier.png') }}" alt="buscar" class="icono"></a>
+                </div>
+                <div class="contenedor_formulario">
+                    <label for="Encargado">Encargado de ventas:</label>
+                    <input type="text" id="Encargado" name="Encargado" autocomplete="off" required>
+                    <a href="#" id="abrirENVM"><img src="{{ url_for('static', filename='icons/magnifier.png') }}" alt="buscar" class="icono"></a>
+                </div>
+                <div class="contenedor_formulario">
+                    <label>Buscador De Art&iacute;culo</label>
+                    <a href="#" id="abrirA"><img src="{{ url_for('static', filename='icons/magnifier.png') }}" alt="buscar" class="icono"></a>
+                </div>
+                <table class="tabla">
+                    <tr>
+                        <th scope="col">C&oacute;digo</th>
+                        <th scope="col">Descripci&oacute;n</th>
+                        <th scope="col">Cantidad</th>
+                        <th scope="col">Itbis %</th>
+                        <th scope="col">Precio</th>
+                    </tr>
+                    {% if venta_articulo %}
+                        {% for articulo in venta_articulo %}
+                        <tr class="activo">
+                            <td><input type="number" id="codigo" name="codigo" placeholder="0000000" class="nth" value="{{ articulo[1] }}" required></td>
+                            <td><input type="text" id="descripcion" name="descripcion" class="nth" value="{{ articulo[2] }}" required></td>
+                            <td><input type="number" id="cantidad" name="cantidad" class="nth" value="{{ articulo[10] }}" required></td>
+                            <td><input type="text" id="itbis" name="itbis" class="nth" value="{{ articulo[9] }}" required></td>
+                            <td><input type="number" id="precio" name="precio" class="nth" value="{{ articulo[8] }}" required></td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr class="activo">
+                            <td><input type="number" id="codigo" name="codigo" placeholder="0000000" class="nth" autocomplete="off" required>
+                            </td>
+                            <td><input type="text" id="descripcion" name="descripcion" placeholder="descripci&oacute;n" class="nth" autocomplete="off" required></td>
+                            <td><input type="number" id="cantidad" name="cantidad" placeholder="000" class="nth" autocomplete="off" required></td>
+                            <td>
+                                <select name="itbis" id="itbis" size="1" autocomplete="off" required>
+                                    <option selected>Sel. impuesto</option>
+                                    <option>18</option>
+                                    <option>16</option>
+                                    <option>0</option>
+                                </select>
+                            </td>
+                            <td><input type="number" id="precio" name="precio" placeholder="00.00" class="nth" autocomplete="off" required></td>
+                        </tr>
+                    {% endif %}
+                    <tr class="activo">
+                        <td><input type="number" id="codigo_" name="codigo_" placeholder="0000000" class="nth" autocomplete="off"></td>
+                        <td><input type="text" id="descripcion_" name="descripcion_" placeholder="descripci&oacute;n" class="nth" autocomplete="off"></td>
+                        <td><input type="number" id="cantidad_" name="cantidad_" placeholder="000" class="nth" autocomplete="off"></td>
+                        <td>
+                            <select id="itbis_" name="itbis_" size="1" autocomplete="off">
+                                <option selected>Sel. impuesto</option>
+                                <option>18</option>
+                                <option>16</option>
+                                <option>0</option>
+                            </select>
+                        </td>
+                        <td><input type="number" id="precio_" name="precio_" placeholder="00.00" class="nth" autocomplete="off"></td>
+                    </tr>
+                    <tr class="activo">
+                        <td><input type="number" id="codigo__" name="codigo__" placeholder="0000000" class="nth" autocomplete="off"></td>
+                        <td><input type="text" id="descripcion__" name="descripcion__" placeholder="descripci&oacute;n" class="nth" autocomplete="off"></td>
+                        <td><input type="number" id="cantidad__" name="cantidad__" placeholder="000" class="nth" autocomplete="off"></td>
+                        <td>
+                            <select name="itbis__" id="itbis__" size="1" autocomplete="off">
+                                <option selected>Sel. impuesto</option>
+                                <option>18</option>
+                                <option>16</option>
+                                <option>0</option>
+                            </select>
+                        </td>
+                        <td><input type="number" id="precio__" name="precio__" placeholder="00.00" class="nth" autocomplete="off"></td>
+                    </tr>
+                    <tr class="activo">
+                        <td><input type="number" id="codigo___" name="codigo___" placeholder="0000000" class="nth" autocomplete="off"></td>
+                        <td><input type="text" id="descripcion___" name="descripcion___" placeholder="descripci&oacute;n" class="nth" autocomplete="off"></td>
+                        <td><input type="number" id="cantidad___" name="cantidad___" placeholder="000" class="nth" autocomplete="off"></td>
+                        <td>
+                            <select name="itbis___" id="itbis___" size="1" autocomplete="off">
+                                <option selected>Sel. impuesto</option>
+                                <option>18</option>
+                                <option>16</option>
+                                <option>0</option>
+                            </select>
+                        </td>
+                        <td><input type="number" id="precio___" name="precio___" placeholder="00.00" class="nth" autocomplete="off"></td>
+                    </tr>
+                    <tr class="activo">
+                        <td><input type="number" id="codigo____" name="codigo____" placeholder="0000000" class="nth" autocomplete="off"></td>
+                        <td><input type="text" id="descripcion____" name="descripcion____" placeholder="descripci&oacute;n" class="nth" autocomplete="off"></td>
+                        <td><input type="number" id="cantidad____" name="cantidad____" placeholder="000" class="nth" autocomplete="off"></td>
+                        <td>
+                            <select name="itbis____" id="itbis____" size="1" autocomplete="off">
+                                <option selected>Sel. impuesto</option>
+                                <option>18</option>
+                                <option>16</option>
+                                <option>0</option>
+                            </select>
+                        </td>
+                        <td><input type="number" id="precio____" name="precio____" placeholder="00.00" class="nth" autocomplete="off"></td>
+                    </tr>
+                    <tr class="activo">
+                        <td><input type="number" id="codigo_____" name="codigo_____" placeholder="0000000" class="nth" autocomplete="off"></td>
+                        <td><input type="text" id="descripcion_____" name="descripcion_____" placeholder="descripci&oacute;n" class="nth" autocomplete="off"></td>
+                        <td><input type="number" id="cantidad_____" name="cantidad_____" placeholder="000" class="nth" autocomplete="off">
+                        <td>
+                            <select name="itbis_____" id="itbis_____" size="1" autocomplete="off">
+                                <option selected>Sel. impuesto</option>
+                                <option>18</option>
+                                <option>16</option>
+                                <option>0</option>
+                            </select>
+                        </td>
+                        </td>
+                        <td><input type="number" id="precio_____" name="precio_____" placeholder="00.00" class="nth" autocomplete="off"></td>
+                    </tr>
+                    <tr class="activo">
+                        <td><input type="number" id="codigo______" name="codigo______" placeholder="0000000" class="nth" autocomplete="off"></td>
+                        <td><input type="text" id="descripcion______" name="descripcion______" placeholder="descripci&oacute;n" class="nth" autocomplete="off"></td>
+                        <td><input type="number" id="cantidad______" name="cantidad______" placeholder="000" class="nth" autocomplete="off">
+                        <td>
+                            <select name="itbis______" id="itbis______" size="1" autocomplete="off">
+                                <option selected>Sel. impuesto</option>
+                                <option>18</option>
+                                <option>16</option>
+                                <option>0</option>
+                            </select>
+                        </td>
+                        </td>
+                        <td><input type="number" id="precio______" name="precio______" placeholder="00.00" class="nth" autocomplete="off"></td>
+                    </tr>
+                </table>
+                <button type="submit" class="boton Save" value="Grabar" onclick="return confirmacion()">REALIZAR</button>
+            </form>
+        </aside>
+        <div id="miModalENV" class="modal">
+            <div class="flex" id="flexENV">
+                <div class="contenido-modal">
+                    <div class="modal-header flex">
+                        <h3 class="titulo_modal">CREADOR ENCARGADO DE VENTAS</h3>
+                        <span class="close" id="closeENV">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <form action="/ventas/encVentas/bd" method="post" enctype="multipart/form-data"
+                            class="formulario_modal">
+                            <div class="campo_modal">
+                                <input type="text" class="input_modal" name="codigo_enc_ventas" id="codigo_enc_ventas"
+                                    placeholder="Ingrese el C&oacute;digo" autocomplete="off">
+                            </div>
+                            <div class="campo_modal">
+                                <input type="text" class="input_modal" name="nombre_enc_ventas" id="nombre_enc_ventas"
+                                    placeholder="Ingrese el Nombre" autocomplete="off">
+                            </div>
+                            <div class="botones_modal">
+                                <button type="reset" class="boton_modal">Limpiar</button>
+                                <button type="submit" class="boton_modal" onclick="return confirmacionEV()">Guardar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="miModalENC" class="modal">
+            <div class="flex" id="flexENC">
+                <div class="contenido-modal">
+                    <div class="modal-header flex">
+                        <h3 class="titulo_modal">CREADOR ENCARGADO DE COMPRAS</h3>
+                        <span class="close" id="closeENC">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <form action="/ventas/encCompras/bd" method="post" enctype="multipart/form-data"
+                            class="formulario_modal">
+                            <div class="campo_modal">
+                                <input type="text" class="input_modal" name="codigo_enc_compras" id="codigo_enc_compras"
+                                    placeholder="Ingrese el C&oacute;digo" autocomplete="off">
+                            </div>
+                            <div class="campo_modal">
+                                <input type="text" class="input_modal" name="nombre_enc_compras" id="nombre_enc_compras"
+                                    placeholder="Ingrese el Nombre" autocomplete="off">
+                            </div>
+                            <div class="botones_modal">
+                                <button type="reset" class="boton_modal">Limpiar</button>
+                                <button type="submit" class="boton_modal" onclick="return confirmacionEC()">Guardar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="miModalC" class="modal">
+            <div class="flex" id="flexC">
+                <div class="contenido-modal">
+                    <div class="modal-header flex">
+                        <h3 class="titulo_modal_mostrar">CLIENTES</h3>
+                        <span class="close" id="closeC">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="contenedor_tabla_modal">
+                            <table class="tabla_modal">
+                                <tr>
+                                    <th scope="col">C&Oacute;DIGO</th>
+                                    <th scope="col">NOMBRE</th>
+                                    <th scope="col">C&Eacute;DULA</th>
+                                    <th scope="col">TEL&Eacute;FONO</th>
+                                </tr>
+                                {% for cliente in clientes %}
+                                <tr class="activo">
+                                    <td>{{ cliente[1] }}</td>
+                                    <td>{{ cliente[2] }}</td>
+                                    <td>{{ cliente[6] }}</td>
+                                    <td>{{ cliente[5] }}</td>
+                                </tr>
+                                {% endfor %}
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="miModalENVM" class="modal">
+            <div class="flex" id="flexENVM">
+                <div class="contenido-modal">
+                    <div class="modal-header flex">
+                        <h3 class="titulo_modal_mostrar">ENCARGADO DE VENTAS</h3>
+                        <span class="close" id="closeENVM">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <a href="#" class="enlace_modal" id="abrirENCVE">Editar<img src="{{ url_for('static', filename='icons/boton_editar.png') }}" alt="Editar" class="editar"></a>
+                        <div class="contenedor_tabla_modal">
+                            <table class="tabla_modal">
+                                <tr>
+                                    <th scope="col">C&Oacute;DIGO</th>
+                                    <th scope="col">NOMBRE</th>
+                                    <th scope="col">GESTI&Oacute;N</th>
+                                </tr>
+                                {% for encVentas in encargado_ventas %}
+                                <tr class="activo">
+                                    <td>{{ encVentas[1] }}</td>
+                                    <td>{{ encVentas[2] }}</td>
+                                    <td>
+                                        <form action="/ventas/encargadoventa/eliminar/bd" method="post" enctype="multipart/form-data">
+                                            <button type="submit">
+                                                <input type="hidden" id="id_encargadoventa" name="id_encargadoventa" value="{{ encVentas[0] }}">
+                                                <img src="{{ url_for('static', filename='icons/boton_eliminar.png') }}" alt="Eliminar"
+                                                    class="eliminar">
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="miModalENCVE" class="modal">
+            <div class="flex" id="flexENCVE">
+                <div class="contenido-modal">
+                    <div class="modal-header flex">
+                        <h3 class="titulo_modal_mostrar">EDITAR ENCARGADOS DE VENTAS</h3>
+                        <span class="close" id="closeENCVE">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        {% for encVenta in encargado_ventas %}
+                        <form action="/editarencargadosdeventas/bd/{{ encVenta[0] }}" method="post" enctype="multipart/form-data"class="formulario_modal">
+                            <div class="campo_modal">
+                                <input type="number" class="input_modal" name="codigo_enc_venta" id="codigo_enc_venta" value="{{ encVenta[1] }}"
+                                autocomplete="off">
+                            </div>
+                            <div class="campo_modal">
+                                <input type="text" class="input_modal" name="nombre_enc_venta" id="nombre_enc_venta"
+                                value="{{ encVenta[2] }}" autocomplete="off">
+                            </div>
+                            <div class="botones_modal">
+                                <button type="submit" class="boton_modal"">Guardar</button>
+                            </div>
+                        </form>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="miModalA" class="modal">
+            <div class="flex" id="flexA">
+                <div class="contenido-modal contenido-modal_articulos">
+                    <div class="modal-header flex">
+                        <h3 class="titulo_modal_mostrar">ART&Iacute;CULOS</h3>
+                        <span class="close" id="closeA">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="contenedor_tabla_modal modal_articulos">
+                            <table class="tabla_modal tabla_modal_articulos">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">C&Oacute;DIGO</th>
+                                        <th scope="col">DESCRIPCION</th>
+                                        <th scope="col">CANTIDAD</th>
+                                        <th scope="col">ITBIS</th>
+                                        <th scope="col">PRECIO</th>
+                                        <th scope="col">GESTION</th>
+                                    </tr>
+                                </thead>
+                                {% for articulo in articulos %}
+                                <tbody>
+                                    <tr class="activo">
+                                        <td>{{ articulo[1] }}</td>
+                                        <td>{{ articulo[2] }}</td>
+                                        <td>{{ articulo[10] }}</td>
+                                        <td>{{ articulo[9] }}%</td>
+                                        <td>{{ articulo[8] }}</td>
+                                        <td>
+                                            <form action="/ventas/registro_articulo/bd" method="post" enctype="multipart/form-data">
+                                                <input type="hidden" id="id_articulo" name="id_articulo" value="{{ articulo[0] }}">
+                                                <button type="submit" style="background-color:#009BEF;color:#fff;">Seleccionar</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                {% endfor %}
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="miModalEC" class="modal">
+            <div class="flex" id="flexEC">
+                <div class="contenido-modal">
+                    <div class="modal-header flex">
+                        <h3 class="titulo_modal">ELIMINACI&Oacute;N DE CUENTA</h3>
+                        <span class="close" id="closeEC">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <form action="/ventas/eliminar_cuenta/bd" method="post" enctype="multipart/form-data"
+                            class="formulario_modal">
+                            <div class="campo_modal">
+                                <p class="parrafo_modal">¿Seguro que desea eliminar su cuenta?</p>
+                            </div>
+                            <div class="botones_modal">
+                                <a href="/ventas" class="boton_modal">Atr&aacute;s</a>
+                                <button type="submit" class="boton_modal" id="id_registro_usuario"
+                                    name="id_registro_usuario">Eliminar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="https://kit.fontawesome.com/25da21ab57.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" charset="utf-8"></script>
+    <script src="{{ url_for('static', filename='JS/menuDesplegable.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/active.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/ventanaModal.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/ventanaModalMostrarVentas.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/ventanaModalEditarENCVE.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/ventanaModalEC.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/modalConfirmacion.js') }}"></script>
+</body> 
+</html> 

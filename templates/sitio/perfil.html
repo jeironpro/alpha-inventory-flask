@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es-Do">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONFIGURACIONES | PERFIL</title>
+    <link rel="icon" href="{{ url_for('static', filename='icons/usuario.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/perfil.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/menu.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ventanamodal.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mensaje.css') }}">
+</head>
+<body>
+    <div class="menu-boton">
+        <i class="fas fa-bars"></i>
+    </div>
+    <div class="barra-lateral">
+        <header>
+            <div class="cerrar-boton">
+                <i class="fas fa-times"></i>
+            </div>
+            <a href="/inicio_inventario" class="inicio">
+                <img src="{{ url_for('static', filename='icons/logo.png') }}" class="logo" alt="Inicio">
+                <h1>Inventory</h1>
+            </a>
+            <div class="menu">
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="registros">
+                        <img class="icon" src="{{ url_for('static', filename='icons/registros.png') }}"
+                            alt="Registros"><span>REGISTROS</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/registrodearticulos" class="sub-elemento">ART&Iacute;CULOS</a>
+                        <a href="/registrodeclientes" class="sub-elemento">CLIENTES</a>
+                        <a href="/registrodesuplidores" class="sub-elemento">SUPLIDORES</a>
+                        <a href="#" class="sub-elemento" id="abrirENV">ENCARGADO DE VENTAS</a>
+                        <a href="#" class="sub-elemento" id="abrirENC">ENCARGADO DE COMPRAS</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="procesos">
+                        <img class="icon" src="{{ url_for('static', filename='icons/procesos.png') }}"
+                            alt="Procesos"><span>PROCESOS</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/compras" class="sub-elemento">COMPRAS</a>
+                        <a href="/ventas" class="sub-elemento">VENTAS</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="movimientos">
+                        <img class="icon" src="{{ url_for('static', filename='icons/movimientos.png') }}"
+                            alt="Movimientos"><span>MOVIMIENTOS</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/movimientosdiariocompras" class="sub-elemento">DIARIOS / COMPRAS</a>
+                        <a href="/movimientosdiarioventas" class="sub-elemento">DIARIOS / VENTAS</a>
+                        <a href="/movimientoporarticulocompras" class="sub-elemento">ART&Iacute;CULO / COMPRAS</a>
+                        <a href="/movimientoporarticuloventas" class="sub-elemento">ART&Iacute;CULO / VENTAS</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="listados">
+                        <img class="icon" src="{{ url_for('static', filename='icons/listados.png') }}"
+                            alt="Listados"><span>LISTADOS</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/listadodearticulos" class="sub-elemento">LISTADO DE ART&Iacute;CULOS</a>
+                        <a href="/listadodecompras" class="sub-elemento">LISTADO DE COMPRAS</a>
+                        <a href="/listadodeventas" class="sub-elemento">LISTADO DE VENTAS</a>
+                        <a href="/listadodeclientes" class="sub-elemento">LISTADO DE CLIENTES</a>
+                        <a href="/listadodesuplidores" class="sub-elemento">LISTADO DE SUPLIDORES</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="configuraciones">
+                        <img class="icon" src="{{ url_for('static', filename='icons/configuraciones.png') }}"
+                            alt="Configuraciones"><span>CONFIGURACIONES</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/perfil" class="sub-elemento">PERFIL</a>
+                        <a href="/cambiarcontrasena" class="sub-elemento">CAMBIAR CONTRASEÑA</a>
+                        <a href="#" class="sub-elemento" id="abrirEC">ELIMINAR CUENTA</a>
+                        <a href="/terminosycondiciones" class="sub-elemento">T&Eacute;RMINOS & CONDICIONES</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a href="/cerrar_sesion">
+                        <img class="icon" src="{{ url_for('static', filename='icons/cerrar-sesion.png') }}"
+                        alt="Cerrar-sesion"><span>CERRAR SESI&Oacute;N</span>
+                    </a>
+                </div>
+                <div class="elemento">
+                    <a href="/manualdeuso">
+                        <img class="icon" src="{{ url_for('static', filename='icons/ayuda.png') }}"
+                            alt="Cerrar-sesion"><span>AYUDA</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+    </div>
+    <main>
+        <aside>
+            <h2>Perfil</h2>
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for mensaje in messages %}
+                        <div class="mensajep">{{ mensaje }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            <form class="contenedor_formulario grid" action="/perfil" method="post" enctype="multipart/form-data">
+                <div class="informacion_empresa">
+                    <div class="empresa_img">
+                        <figure>
+                            <img src="{{ url_for('static', filename='icons/usuario.png') }}" alt="Usuario" class="imagen_empresa">
+                        </figure>
+                    </div>
+                </div>
+                <div class="grid__">
+                    {% for perfil in perfil %}
+                    <input type="hidden" value="{{ perfil[0] }}" name="id" id="id">
+                    <div class="campo">
+                        <h3 class="titulo_parrafo">Correo Electr&oacute;nico</h3>
+                        <p class="parrafos_bd">{{ perfil[5] }}</p>
+                    </div>
+                    <div class="campo">
+                        <h3 class="titulo_parrafo">Direcci&oacute;n</h3>
+                        <p class="parrafos_bd">{{ perfil[3] }}</p>
+                    </div>
+                    <div class="campo">
+                        <h3 class="titulo_parrafo">Tel&eacute;fono</h3>
+                        <p class="parrafos_bd">{{ perfil[4] }}</p>
+                    </div>
+                    {% endfor %}
+                    <div class="editar">
+                        <a href="/perfileditar" class="boton_editar">Editar Perfil</a>
+                    </div>
+                </div>
+            </form>
+        </aside>
+        <div id="miModalENV" class="modal">
+            <div class="flex" id="flexENV">
+                <div class="contenido-modal">
+                    <div class="modal-header flex">
+                        <h3 class="titulo_modal">CREADOR ENCARGADO DE VENTAS</h3>
+                        <span class="close" id="closeENV">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <form action="/perfil/encVentas/bd" method="post" enctype="multipart/form-data"
+                            class="formulario_modal">
+                            <div class="campo_modal">
+                                <input type="text" class="input_modal" name="codigo_enc_ventas" id="codigo_enc_ventas"
+                                    placeholder="Ingrese el C&oacute;digo" autocomplete="off">
+                            </div>
+                            <div class="campo_modal">
+                                <input type="text" class="input_modal" name="nombre_enc_ventas" id="nombre_enc_ventas"
+                                    placeholder="Ingrese el Nombre" autocomplete="off">
+                            </div>
+                            <div class="botones_modal">
+                                <button type="reset" class="boton_modal">Limpiar</button>
+                                <button type="submit" class="boton_modal" onclick="return confirmacionEV()">Guardar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="miModalENC" class="modal">
+            <div class="flex" id="flexENC">
+                <div class="contenido-modal">
+                    <div class="modal-header flex">
+                        <h3 class="titulo_modal">CREADOR ENCARGADO DE COMPRAS</h3>
+                        <span class="close" id="closeENC">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <form action="/perfil/encCompras/bd" method="post" enctype="multipart/form-data"
+                            class="formulario_modal">
+                            <div class="campo_modal">
+                                <input type="text" class="input_modal" name="codigo_enc_compras" id="codigo_enc_compras"
+                                    placeholder="Ingrese el C&oacute;digo" autocomplete="off">
+                            </div>
+                            <div class="campo_modal">
+                                <input type="text" class="input_modal" name="nombre_enc_compras" id="nombre_enc_compras"
+                                    placeholder="Ingrese el Nombre" autocomplete="off">
+                            </div>
+                            <div class="botones_modal">
+                                <button type="reset" class="boton_modal">Limpiar</button>
+                                <button type="submit" class="boton_modal" onclick="return confirmacionEC()">Guardar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="miModalEC" class="modal">
+            <div class="flex" id="flexEC">
+                <div class="contenido-modal">
+                    <div class="modal-header flex">
+                        <h3 class="titulo_modal">ELIMINACI&Oacute;N DE CUENTA</h3>
+                        <span class="close" id="closeEC">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <form action="/perfil/eliminar_cuenta/bd" method="post" enctype="multipart/form-data"
+                            class="formulario_modal">
+                            <div class="campo_modal">
+                                <p class="parrafo_modal">¿Seguro que desea eliminar su cuenta?</p>
+                            </div>
+                            <div class="botones_modal">
+                                <a href="/perfil" class="boton_modal">Atr&aacute;s</a>
+                                <button type="submit" class="boton_modal" id="id_registro_usuario"
+                                    name="id_registro_usuario">Eliminar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="https://kit.fontawesome.com/25da21ab57.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" charset="utf-8"></script>
+    <script src="{{ url_for('static', filename='JS/menuDesplegable.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/active.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/ventanaModal.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/ventanaModalEC.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/modalConfirmacion.js') }}"></script>
+</body>
+</html>

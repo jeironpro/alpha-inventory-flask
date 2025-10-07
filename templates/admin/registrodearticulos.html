@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es-Do">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REGISTROS | REGISTRO DE ART&Iacute;CULOS</title>
+    <link rel="icon" href="{{ url_for('static', filename='icons/articulos.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/registros.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/menu.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ventanamodal.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ventanamodalMostrar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mensaje.css') }}">
+</head>
+<body>
+    <div class="menu-boton">
+        <i class="fas fa-bars"></i>
+    </div>
+    <div class="barra-lateral">
+        <header>
+            <div class="cerrar-boton">
+                <i class="fas fa-times"></i>
+            </div>
+            <a href="/inicio_inventario" class="inicio">
+                <img src="{{ url_for('static', filename='icons/logo.png') }}" class="logo" alt="Inicio">
+                <h1>Inventory</h1>
+            </a>
+            <div class="menu">
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="registros">
+                        <img class="icon" src="{{ url_for('static', filename='icons/registros.png') }}"
+                            alt="Registros"><span>REGISTROS</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/registrodearticulos" class="sub-elemento">ART&Iacute;CULOS</a>
+                        <a href="/registrodeclientes" class="sub-elemento">CLIENTES</a>
+                        <a href="/registrodesuplidores" class="sub-elemento">SUPLIDORES</a>
+                        <a href="#" class="sub-elemento" id="abrirENV">ENCARGADO DE VENTAS</a>
+                        <a href="#" class="sub-elemento" id="abrirENC">ENCARGADO DE COMPRAS</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="procesos">
+                        <img class="icon" src="{{ url_for('static', filename='icons/procesos.png') }}"
+                            alt="Procesos"><span>PROCESOS</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/compras" class="sub-elemento">COMPRAS</a>
+                        <a href="/ventas" class="sub-elemento">VENTAS</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="movimientos">
+                        <img class="icon" src="{{ url_for('static', filename='icons/movimientos.png') }}"
+                            alt="Movimientos"><span>MOVIMIENTOS</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/movimientosdiariocompras" class="sub-elemento">DIARIOS / COMPRAS</a>
+                        <a href="/movimientosdiarioventas" class="sub-elemento">DIARIOS / VENTAS</a>
+                        <a href="/movimientoporarticulocompras" class="sub-elemento">ART&Iacute;CULO / COMPRAS</a>
+                        <a href="/movimientoporarticuloventas" class="sub-elemento">ART&Iacute;CULO / VENTAS</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="listados">
+                        <img class="icon" src="{{ url_for('static', filename='icons/listados.png') }}"
+                            alt="Listados"><span>LISTADOS</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/listadodearticulos" class="sub-elemento">LISTADO DE ART&Iacute;CULOS</a>
+                        <a href="/listadodecompras" class="sub-elemento">LISTADO DE COMPRAS</a>
+                        <a href="/listadodeventas" class="sub-elemento">LISTADO DE VENTAS</a>
+                        <a href="/listadodeclientes" class="sub-elemento">LISTADO DE CLIENTES</a>
+                        <a href="/listadodesuplidores" class="sub-elemento">LISTADO DE SUPLIDORES</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a class="sub-boton toggle" id="configuraciones">
+                        <img class="icon" src="{{ url_for('static', filename='icons/configuraciones.png') }}"
+                            alt="Configuraciones"><span>CONFIGURACIONES</span><i class="fas fa-angle-right dropdown"></i>
+                    </a>
+                    <div class="sub-menu">
+                        <a href="/perfil" class="sub-elemento">PERFIL</a>
+                        <a href="/cambiarcontrasena" class="sub-elemento">CAMBIAR CONTRASEÑA</a>
+                        <a href="#" class="sub-elemento" id="abrirEC">ELIMINAR CUENTA</a>
+                        <a href="/terminosycondiciones" class="sub-elemento">T&Eacute;RMINOS & CONDICIONES</a>
+                    </div>
+                </div>
+                <div class="elemento">
+                    <a href="/cerrar_sesion">
+                        <img class="icon" src="{{ url_for('static', filename='icons/cerrar-sesion.png') }}"
+                        alt="Cerrar-sesion"><span>CERRAR SESI&Oacute;N</span>
+                    </a>
+                </div>
+                <div class="elemento">
+                    <a href="/manualdeuso">
+                        <img class="icon" src="{{ url_for('static', filename='icons/ayuda.png') }}"
+                            alt="Cerrar-sesion"><span>AYUDA</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+    </div>
+    <aside>
+        <h2>Registro de art&iacute;culos</h2>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for mensaje in messages %}
+                    <div class="mensajer">{{ mensaje }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form class="formulario" action="/registrodearticulos/bd" method="post">
+            <div class="campo">
+                <label for="codigo">C&oacute;digo</label>
+                <input type="number" id="codigo" name="codigo" autocomplete="off" required>
+            </div>
+            <div class="campo">
+                <label for="descripcion">Descripci&oacute;n</label>
+                <input type="text" id="descripcion" name="descripcion" autocomplete="off" required>
+            </div>
+            <div class="campo">
+                <label for="size">Talla</label>
+                <input type="text" id="size" name="size" autocomplete="off" required>
+            </div>
+            <div class="campo">
+                <label for="direccion">Ubicaci&oacute;n</label>
+                <input type="text" id="direccion" name="direccion" autocomplete="off" required>
+            </div>
+            <div class="campo">
+                <label for="ref">Referencia</label>
+                <input type="text" id="ref" name="ref" autocomplete="off" required>
+            </div>
+            <div class="campo">
+                <label for="itbis">Itbis</label>
+                <select name="itbis" id="itbis" size="1" required>
+                    <option selected>Sel. impuesto</option>
+                    <option>18</option>
+                    <option>16</option>
+                    <option>0</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="costo">Costo</label>
+                <input type="number" id="costo" name="costo" autocomplete="off" required>
+            </div>
+            <div class="campo">
+                <label for="precio">Precio</label>
+                <input type="number" id="precio" name="precio" autocomplete="off" required>
+            </div>
+            <div class="campo">
+                <label for="medida">Unidad de Medida</label>
+                <select name="medida" id="medida" size="1" autocomplete="off" required>
+                    <option selected>Sel. unidad de medida</option>
+                    <option>docenas</option>
+                    <option>unidades</option>
+                </select>
+            </div>
+            <div class="campo buscador">
+                <label for="marca">Marca <a href="#" id="abrirMM"><img src="{{ url_for('static', filename='icons/magnifier.png') }}" alt="buscar" class="icono"></a></label>
+                <input type="text" id="marca" name="marca" autocomplete="off" required>
+            </div>
+            <div class="botones">
+                <button type="reset" class="boton">Limpiar</button>
+                <button type="submit" class="boton">Guardar</button>
+            </div>
+        </form>
+    </aside>
+    <div id="miModalENV" class="modal">
+        <div class="flex" id="flexENV">
+            <div class="contenido-modal">
+                <div class="modal-header flex">
+                    <h3 class="titulo_modal">CREADOR ENCARGADO DE VENTAS</h3>
+                    <span class="close" id="closeENV">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form action="/registrodearticulos/encVentas/bd" method="post" enctype="multipart/form-data"
+                        class="formulario_modal">
+                        <div class="campo_modal">
+                            <input type="text" class="input_modal" name="codigo_enc_ventas" id="codigo_enc_ventas"
+                                placeholder="Ingrese el C&oacute;digo" autocomplete="off">
+                        </div>
+                        <div class="campo_modal">
+                            <input type="text" class="input_modal" name="nombre_enc_ventas" id="nombre_enc_ventas"
+                                placeholder="Ingrese el Nombre" autocomplete="off">
+                        </div>
+                        <div class="botones_modal">
+                            <button type="reset" class="boton_modal">Limpiar</button>
+                            <button type="submit" class="boton_modal" onclick="return confirmacionEV()">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="miModalENC" class="modal">
+        <div class="flex" id="flexENC">
+            <div class="contenido-modal">
+                <div class="modal-header flex">
+                    <h3 class="titulo_modal">CREADOR ENCARGADO DE COMPRAS</h3>
+                    <span class="close" id="closeENC">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form action="/registrodearticulos/encCompras/bd" method="post" enctype="multipart/form-data"
+                        class="formulario_modal">
+                        <div class="campo_modal">
+                            <input type="text" class="input_modal" name="codigo_enc_compras" id="codigo_enc_compras"
+                                placeholder="Ingrese el C&oacute;digo" autocomplete="off">
+                        </div>
+                        <div class="campo_modal">
+                            <input type="text" class="input_modal" name="nombre_enc_compras" id="nombre_enc_compras"
+                                placeholder="Ingrese el Nombre" autocomplete="off">
+                        </div>
+                        <div class="botones_modal">
+                            <button type="reset" class="boton_modal">Limpiar</button>
+                            <button type="submit" class="boton_modal" onclick="return confirmacionEC()">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="miModalMM" class="modal">
+        <div class="flex" id="flexMM">
+            <div class="contenido-modal">
+                <div class="modal-header flex">
+                    <h3 class="titulo_modal_mostrar">MARCAS</h3>
+                    <span class="close" id="closeMM">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <a href="#" class="enlace_modal" id="abrirME">Editar<img src="{{ url_for('static', filename='icons/boton_editar.png') }}" alt="Editar" class="editar"></a>
+                    <div class="contenedor_tabla_modal">
+                        <table class="tabla_modal">
+                            <thead>
+                                <tr>
+                                    <th scope="col">NOMBRE</th>
+                                    <th scope="col">GESTI&Oacute;N</th>
+                                </tr>
+                            </thead>
+                            {% for marca in marcas %}
+                            <tbody>
+                                <tr>
+                                    <td>{{ marca[1] }}</td>
+                                    <td>
+                                        <form action="/registrodearticulos/marcas/eliminar/bd" method="post"
+                                            enctype="multipart/form-data">
+                                            <button type="submit">
+                                                <input type="hidden" id="id_marca" name="id_marca" value="{{ marca[0] }}">
+                                                <img src="{{ url_for('static', filename='icons/boton_eliminar.png') }}"alt="Eliminar" class="eliminar">
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            {% endfor %}
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="miModalME" class="modal">
+        <div class="flex" id="flexME">
+            <div class="contenido-modal">
+                <div class="modal-header flex">
+                    <h3 class="titulo_modal_mostrar">EDITAR MARCAS</h3>
+                    <span class="close" id="closeME">&times;</span>
+                </div>
+                <div class="modal-body">
+                    {% for marca in marcas %}
+                    <form action="/editarmarca/bd/{{ marca[0] }}" method="post" enctype="multipart/form-data"
+                    class="formulario_modal">
+                        <div class="campo_modal">
+                            <input type="text" class="input_modal" name="nombre_marca" id="nombre_marca"
+                            value="{{ marca[1] }}" autocomplete="off">
+                        </div>
+                        <div class="botones_modal">
+                            <button type="submit" class="boton_modal"">Guardar</button>
+                        </div>
+                    </form>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="miModalEC" class="modal">
+        <div class="flex" id="flexEC">
+            <div class="contenido-modal">
+                <div class="modal-header flex">
+                    <h3 class="titulo_modal">ELIMINACI&Oacute;N DE CUENTA</h3>
+                    <span class="close" id="closeEC">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form action="/registrodearticulos/eliminar_cuenta/bd" method="post" enctype="multipart/form-data"
+                        class="formulario_modal">
+                        <div class="campo_modal">
+                            <p class="parrafo_modal">¿Seguro que desea eliminar su cuenta?</p>
+                        </div>
+                        <div class="botones_modal">
+                            <a href="/registrodearticulos" class="boton_modal">Atr&aacute;s</a>
+                            <button type="submit" class="boton_modal" id="id_registro_usuario"
+                                name="id_registro_usuario">Eliminar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://kit.fontawesome.com/25da21ab57.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" charset="utf-8"></script>
+    <script src="{{ url_for('static', filename='JS/menuDesplegable.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/active.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/ventanaModal.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/ventanaModalEditarME.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/ventanaModalEC.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/modalConfirmacion.js') }}"></script>
+</body>
+</html>

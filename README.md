@@ -1,9 +1,7 @@
 # alpha-inventory-flask
 
-## 📌 Descripción
-Este proyecto forma parte de mi portafolio personal.  
-El objetivo es demostrar buenas prácticas de programación, organización y documentación en GitHub.
+Sistema de gestión de inventario desarrollado con Flask y MySQL que permite registrar usuarios y administrar artículos, compras, ventas y movimientos diarios del inventario.
 
-## 📜 Licencia
+## Licencia
 Este proyecto está bajo la licencia **MIT**.  
 Consulta el archivo [LICENSE](LICENSE) para más detalles.
